@@ -7,7 +7,7 @@ import (
 )
 
 type AssignmentSource interface {
-	ActivateDueIncludingEnded(context.Context, time.Time, int) (int, error)
+	ActivateDue(context.Context, time.Time, int) (int, error)
 }
 
 type AssignmentWorker struct {
@@ -38,7 +38,7 @@ func (w *AssignmentWorker) Run(ctx context.Context) error {
 			return err
 		}
 		if w.source != nil {
-			count, err := w.source.ActivateDueIncludingEnded(ctx, time.Now().UTC(), 100)
+			count, err := w.source.ActivateDue(ctx, time.Now().UTC(), 100)
 			w.metrics.RecordRun()
 			if err != nil && ctx.Err() == nil {
 				w.metrics.RecordFailure()
